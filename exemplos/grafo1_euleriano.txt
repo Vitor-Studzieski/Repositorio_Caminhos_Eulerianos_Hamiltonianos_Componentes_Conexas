@@ -1,0 +1,10 @@
+# Grafo 1 – Possui Ciclo Euleriano
+# Todos os vértices têm grau par (grau 2) → ciclo euleriano existe
+# Estrutura: A-B-C-D-A  (ciclo de 4 vértices)
+
+DIRECIONADO NAO
+4 4
+A B
+B C
+C D
+D A

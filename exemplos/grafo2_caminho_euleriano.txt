@@ -1,0 +1,10 @@
+# Grafo 2 – Possui Caminho Euleriano (não ciclo)
+# Exatamente 2 vértices de grau ímpar (A e D)
+
+DIRECIONADO NAO
+4 5
+A B
+A C
+B C
+B D
+C D

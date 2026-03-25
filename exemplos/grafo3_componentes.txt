@@ -1,0 +1,8 @@
+# Grafo 3 – Múltiplas Componentes Conexas
+# Componente 1: A-B-C  |  Componente 2: D-E  |  Componente 3: F
+
+DIRECIONADO NAO
+6 3
+A B
+B C
+D E

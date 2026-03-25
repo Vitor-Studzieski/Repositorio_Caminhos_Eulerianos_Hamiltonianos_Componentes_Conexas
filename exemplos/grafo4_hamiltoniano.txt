@@ -1,0 +1,11 @@
+# Grafo 4 – Grafo Completo K4 (Hamiltoniano)
+# Possui tanto caminho Hamiltoniano quanto Euleriano
+
+DIRECIONADO NAO
+4 6
+A B
+A C
+A D
+B C
+B D
+C D
