@@ -5,7 +5,6 @@ app = Flask(__name__)
 
 
 def parse_grafo_texto(texto):
-    """Converte texto do editor em objeto Grafo."""
     direcionado = False
     grafo = None
     cabecalho_lido = False
@@ -27,7 +26,9 @@ def parse_grafo_texto(texto):
             grafo = Grafo(direcionado=direcionado)
             continue
 
-        if len(partes) >= 2:
+        if len(partes) == 1:
+            grafo.vertices.add(partes[0])
+        elif len(partes) >= 2:
             arestas.append((partes[0], partes[1]))
 
     if grafo is None:
@@ -40,7 +41,6 @@ def parse_grafo_texto(texto):
 
 
 def grafo_para_vis(grafo, arestas_raw, caminho_destacado=None):
-    """Gera nodes/edges para vis.js, destacando caminho se fornecido."""
     vertices = sorted(grafo.vertices)
     nodes = []
     edges = []
@@ -53,7 +53,8 @@ def grafo_para_vis(grafo, arestas_raw, caminho_destacado=None):
         for i in range(len(caminho_destacado) - 1):
             a, b = str(caminho_destacado[i]), str(caminho_destacado[i+1])
             caminho_edges.add((a, b))
-            caminho_edges.add((b, a))
+            if not grafo.direcionado:
+                caminho_edges.add((b, a))
 
     for v in vertices:
         nodes.append({
@@ -78,7 +79,6 @@ def grafo_para_vis(grafo, arestas_raw, caminho_destacado=None):
         })
 
     return nodes, edges
-
 
 @app.route('/')
 def index():

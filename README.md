@@ -1,16 +1,19 @@
 # 📊 Analisador de Grafos
 
-Implementação em Python dos algoritmos de **Caminhos Eulerianos**, **Caminhos Hamiltonianos** e **Componentes Conexas**, desenvolvida como atividade prática da disciplina de Teoria dos Grafos.
+Implementação em Python dos algoritmos de **Caminhos Eulerianos**, **Caminhos Hamiltonianos** e **Componentes Conexas**, desenvolvida como atividade prática da disciplina de Teoria dos Grafos. O projeto conta com uma versão via Terminal (CLI) e uma Interface Web moderna.
 
 ---
 
 ## 📁 Estrutura do Projeto
 
-```
+```text
 grafos/
-├── main.py          # Ponto de entrada – menu interativo
-├── grafo.py         # Classe Grafo com os três algoritmos
+├── app.py           # Servidor Web (Flask) - Interface Gráfica
+├── main.py          # Ponto de entrada – menu interativo via terminal
+├── grafo.py         # Classe Grafo com os três algoritmos matemáticos
 ├── leitor.py        # Leitura do grafo a partir de arquivo .txt
+├── templates/
+│   └── index.html   # Frontend da aplicação web (HTML/CSS/JS + vis.js)
 ├── exemplos/
 │   ├── grafo1_euleriano.txt          # Ciclo Euleriano
 │   ├── grafo2_caminho_euleriano.txt  # Caminho Euleriano
@@ -23,48 +26,39 @@ grafos/
 
 ## ✅ Dependências
 
-- **Python 3.8+** (sem bibliotecas externas — usa apenas módulos da biblioteca padrão)
+- **Python 3.8+**
+- **Flask** (Apenas para rodar a interface Web)
 
-Para verificar sua versão:
+Para instalar o Flask, execute:
 ```bash
-python --version
+pip install flask
 ```
 
 ---
 
 ## ▶️ Como Executar
 
-```bash
-python main.py <caminho_do_arquivo>
-```
+Você pode utilizar este projeto de duas maneiras:
 
-**Exemplos:**
+### Opção 1: Interface Web (Recomendado)
+Inicie o servidor Flask executando:
+```bash
+python app.py
+```
+Em seguida, abra o seu navegador e acesse: `http://127.0.0.1:5000/`. Lá você poderá colar os grafos ou utilizar os presets disponíveis visualizando os nós renderizados graficamente em tempo real.
+
+### Opção 2: Terminal (CLI)
+Execute o arquivo principal passando um arquivo de texto como argumento:
 ```bash
 python main.py exemplos/grafo1_euleriano.txt
-python main.py exemplos/grafo2_caminho_euleriano.txt
-python main.py exemplos/grafo3_componentes.txt
-python main.py exemplos/grafo4_hamiltoniano.txt
 ```
-
-Após executar, um menu interativo será exibido:
-
-```
-=======================================================
-  MENU PRINCIPAL
-=======================================================
-  [1] Componentes Conexas
-  [2] Caminho / Ciclo Euleriano
-  [3] Caminho Hamiltoniano
-  [4] Executar todas as análises
-  [0] Sair
-=======================================================
-```
+Após executar, um menu interativo será exibido no seu console.
 
 ---
 
 ## 📄 Formato do Arquivo de Entrada
 
-```
+```text
 # Comentários começam com #
 DIRECIONADO NAO        ← SIM ou NAO  (obrigatório, 1ª linha)
 4 4                    ← num_vértices num_arestas
@@ -74,7 +68,7 @@ C D
 D A
 ```
 
-> **Obs.:** Os rótulos dos vértices podem ser letras ou números (ex: `A`, `B`, `1`, `2`).
+> **Obs.:** Os rótulos dos vértices podem ser letras ou números (ex: `A`, `B`, `1`, `2`). Vértices isolados podem ser declarados inserindo-os sozinhos em uma linha.
 
 ---
 
@@ -83,7 +77,7 @@ D A
 ### Exemplo 1 – Ciclo Euleriano (`grafo1_euleriano.txt`)
 
 **Entrada:**
-```
+```text
 DIRECIONADO NAO
 4 4
 A B
@@ -93,7 +87,7 @@ D A
 ```
 
 **Saída:**
-```
+```text
 Grafo carregado: 4 vértices, 4 arestas (não-direcionado).
 
   COMPONENTES CONEXAS
@@ -111,71 +105,28 @@ Grafo carregado: 4 vértices, 4 arestas (não-direcionado).
 
 ---
 
-### Exemplo 2 – Caminho Euleriano (`grafo2_caminho_euleriano.txt`)
+### Exemplo 2 – Múltiplas Componentes com Vértice Isolado (`grafo3_componentes.txt`)
 
 **Entrada:**
-```
-DIRECIONADO NAO
-4 5
-A B
-A C
-B C
-B D
-C D
-```
-
-**Saída:**
-```
-  CAMINHO / CICLO EULERIANO
-  Resultado: Caminho Euleriano
-  Caminho: B -> A -> C -> B -> D -> C
-```
-
----
-
-### Exemplo 3 – Múltiplas Componentes (`grafo3_componentes.txt`)
-
-**Entrada:**
-```
+```text
 DIRECIONADO NAO
 6 3
 A B
 B C
 D E
+F
 ```
 
 **Saída:**
-```
+```text
   COMPONENTES CONEXAS
-  Total de componentes: 2
+  Total de componentes: 3
   Componente 1: { A, B, C }
   Componente 2: { D, E }
+  Componente 3: { F }
 
   CAMINHO / CICLO EULERIANO
   Resultado: Não existe caminho ou ciclo Euleriano neste grafo.
-```
-
----
-
-### Exemplo 4 – Hamiltoniano (`grafo4_hamiltoniano.txt`)
-
-**Entrada:**
-```
-DIRECIONADO NAO
-4 6
-A B
-A C
-A D
-B C
-B D
-C D
-```
-
-**Saída:**
-```
-  CAMINHO HAMILTONIANO
-  Resultado: Caminho Hamiltoniano encontrado
-  Caminho: A -> B -> C -> D
 ```
 
 ---

@@ -32,7 +32,7 @@
       overflow-x: hidden;
     }
 
-    /* ── grid background ── */
+   
     body::before {
       content: '';
       position: fixed;
@@ -45,7 +45,7 @@
       z-index: 0;
     }
 
-    /* ── header ── */
+    
     header {
       position: relative;
       z-index: 1;
@@ -85,7 +85,7 @@
       border-radius: 999px;
     }
 
-    /* ── main layout ── */
+    
     main {
       position: relative; z-index: 1;
       display: grid;
@@ -95,7 +95,7 @@
       height: calc(100vh - 89px);
     }
 
-    /* ── left panel ── */
+    
     .left-panel {
       display: flex;
       flex-direction: column;
@@ -112,7 +112,7 @@
       padding: 14px 20px 8px;
     }
 
-    /* editor */
+    
     .editor-wrap {
       flex: 0 0 auto;
       padding: 0 16px 12px;
@@ -134,7 +134,7 @@
     }
     #grafo-editor:focus { border-color: var(--accent); }
 
-    /* presets */
+    
     .presets-wrap {
       padding: 0 16px 12px;
     }
@@ -163,7 +163,7 @@
     }
     .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* algo selector */
+    
     .algo-wrap {
       padding: 0 16px 12px;
     }
@@ -211,7 +211,7 @@
       background: rgba(124,58,237,.1);
     }
 
-    /* run button */
+   
     .run-wrap { padding: 0 16px 16px; }
     #btn-analisar {
       width: 100%;
@@ -235,7 +235,7 @@
     #btn-analisar:active { transform: scale(.98); }
     #btn-analisar:disabled { opacity: .4; cursor: not-allowed; }
 
-    /* results */
+   
     .results-wrap {
       flex: 1;
       overflow-y: auto;
@@ -336,7 +336,7 @@
     }
     .stat-chip strong { color: var(--text); font-size: .8rem; display: block; }
 
-    /* ── right panel: graph canvas ── */
+    
     .right-panel {
       display: flex;
       flex-direction: column;
@@ -370,30 +370,7 @@
     }
     .tool-btn:hover { color: var(--text); border-color: var(--accent); }
 
-    #graph-container {
-      flex: 1;
-      position: relative;
-    }
-
-    /* legend */
-    .legend {
-      position: absolute;
-      bottom: 16px; right: 16px;
-      background: rgba(10,14,26,.85);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 14px;
-      font-family: 'Space Mono', monospace;
-      font-size: .65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      backdrop-filter: blur(8px);
-    }
-    .legend-item { display: flex; align-items: center; gap: 7px; color: var(--muted); }
-    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-
-    /* empty state */
+    
     .empty-state {
       flex: 1;
       display: flex;
@@ -407,7 +384,7 @@
     }
     .empty-icon { font-size: 3rem; opacity: .3; }
 
-    /* loading */
+    
     .spinner {
       width: 18px; height: 18px;
       border: 2px solid rgba(0,0,0,.3);
@@ -418,7 +395,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* scrollbar */
+    
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
@@ -436,7 +413,6 @@
 </header>
 
 <main>
-  <!-- ══ LEFT PANEL ══ -->
   <div class="left-panel">
 
     <div class="section-label">▸ Editor do Grafo</div>
@@ -502,29 +478,34 @@ D A</textarea>
 
   </div>
 
-  <!-- ══ RIGHT PANEL ══ -->
   <div class="right-panel">
     <div class="graph-toolbar">
       <span class="graph-toolbar-title">// visualização do grafo</span>
       <button class="tool-btn" id="btn-fit">⊞ Ajustar</button>
       <button class="tool-btn" id="btn-reset-zoom">⟳ Reset</button>
     </div>
-    <div id="graph-container">
-      <div class="empty-state" id="empty-graph">
+    
+    <div style="flex: 1; position: relative;">
+      
+      <div class="empty-state" id="empty-graph" style="position: absolute; inset: 0; z-index: 5;">
         <div class="empty-icon">⬡</div>
         <span>O grafo aparecerá aqui após a análise</span>
       </div>
-      <div class="legend" id="legend" style="display:none">
+      
+      <div id="graph-container" style="position: absolute; inset: 0; z-index: 1;"></div>
+      
+      <div class="legend" id="legend" style="display:none; position: absolute; bottom: 16px; right: 16px; background: rgba(10,14,26,.85); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; font-family: 'Space Mono', monospace; font-size: .65rem; flex-direction: column; gap: 6px; backdrop-filter: blur(8px); z-index: 10;">
         <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> Nó padrão</div>
         <div class="legend-item"><div class="legend-dot" style="background:#fbbf24"></div> Nó no caminho</div>
         <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div> Aresta destacada</div>
       </div>
+      
     </div>
   </div>
 </main>
 
 <script>
-  // ── presets ──────────────────────────────────────────────
+  
   const PRESETS = {
     euleriano_ciclo: `DIRECIONADO NAO\n4 4\nA B\nB C\nC D\nD A`,
     euleriano_caminho: `DIRECIONADO NAO\n4 5\nA B\nA C\nB C\nB D\nC D`,
@@ -539,7 +520,7 @@ D A</textarea>
     });
   });
 
-  // ── algo selector ─────────────────────────────────────────
+  
   let algoAtivo = 'todos';
   document.querySelectorAll('.algo-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -549,7 +530,7 @@ D A</textarea>
     });
   });
 
-  // ── vis.js network ────────────────────────────────────────
+  
   let network = null;
 
   function renderGraph(nodes, edges, direcionado) {
@@ -598,16 +579,16 @@ D A</textarea>
     network.once('stabilizationIterationsDone', () => network.fit({ animation: { duration: 600, easingFunction: 'easeInOutQuad' } }));
   }
 
-  // ── toolbar buttons ───────────────────────────────────────
+  
   document.getElementById('btn-fit').addEventListener('click', () => network && network.fit({ animation: true }));
   document.getElementById('btn-reset-zoom').addEventListener('click', () => network && network.moveTo({ scale: 1, animation: true }));
 
-  // ── render results ────────────────────────────────────────
+  
   function renderResults(data) {
     const wrap = document.getElementById('results-wrap');
     wrap.innerHTML = '';
 
-    // stats
+    
     const statsCard = document.createElement('div');
     statsCard.className = 'result-card';
     statsCard.innerHTML = `
@@ -624,7 +605,7 @@ D A</textarea>
       </div>`;
     wrap.appendChild(statsCard);
 
-    // componentes
+    
     if (data.componentes) {
       const card = document.createElement('div');
       card.className = 'result-card';
@@ -640,7 +621,7 @@ D A</textarea>
       wrap.appendChild(card);
     }
 
-    // euleriano
+  
     if (data.euleriano) {
       const ok = !!data.euleriano.caminho;
       const card = document.createElement('div');
@@ -659,7 +640,7 @@ D A</textarea>
       wrap.appendChild(card);
     }
 
-    // hamiltoniano
+
     if (data.hamiltoniano) {
       const ok = !!data.hamiltoniano.caminho;
       const card = document.createElement('div');
@@ -679,7 +660,7 @@ D A</textarea>
     }
   }
 
-  // ── analisar ──────────────────────────────────────────────
+
   document.getElementById('btn-analisar').addEventListener('click', async () => {
     const texto = document.getElementById('grafo-editor').value.trim();
     if (!texto) return;

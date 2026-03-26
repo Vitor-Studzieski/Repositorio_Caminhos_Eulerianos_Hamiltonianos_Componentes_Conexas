@@ -1,6 +1,4 @@
 from collections import defaultdict, deque
-import copy
-
 
 class Grafo:
     def __init__(self, direcionado=False):
@@ -15,11 +13,7 @@ class Grafo:
         if not self.direcionado:
             self.adj[v].append(u)
 
-    # ------------------------------------------------------------------ #
-    #  COMPONENTES CONEXAS (BFS)                                           #
-    # ------------------------------------------------------------------ #
     def componentes_conexas(self):
-        """Identifica todas as componentes conexas usando BFS."""
         visitado = set()
         componentes = []
 
@@ -39,9 +33,6 @@ class Grafo:
 
         return componentes
 
-    # ------------------------------------------------------------------ #
-    #  CAMINHO EULERIANO (Algoritmo de Hierholzer)                         #
-    # ------------------------------------------------------------------ #
     def _graus(self):
         grau_entrada = defaultdict(int)
         grau_saida = defaultdict(int)
@@ -52,11 +43,6 @@ class Grafo:
         return grau_entrada, grau_saida
 
     def verificar_euleriano(self):
-        """
-        Retorna (tipo, vertice_inicio) onde tipo pode ser:
-        'ciclo', 'caminho' ou None.
-        """
-        # Grafo deve ser conexo (ignorando vértices isolados)
         comps = self.componentes_conexas()
         comps_nao_isoladas = [c for c in comps if any(self.adj[v] for v in c)]
         if len(comps_nao_isoladas) > 1:
@@ -89,12 +75,10 @@ class Grafo:
             return None, None
 
     def caminho_euleriano(self):
-        """Gera o caminho/ciclo euleriano usando Hierholzer."""
         tipo, inicio = self.verificar_euleriano()
         if tipo is None:
             return None, "Não existe caminho ou ciclo Euleriano neste grafo."
 
-        # Copia das listas de adjacência (para consumir as arestas)
         adj_copia = {v: list(self.adj[v]) for v in self.vertices}
 
         pilha = [inicio]
@@ -103,7 +87,7 @@ class Grafo:
         while pilha:
             v = pilha[-1]
             if adj_copia[v]:
-                u = adj_copia[v].pop(0)
+                u = adj_copia[v].pop()
                 if not self.direcionado:
                     adj_copia[u].remove(v)
                 pilha.append(u)
@@ -114,11 +98,7 @@ class Grafo:
         descricao = "Ciclo Euleriano" if tipo == 'ciclo' else "Caminho Euleriano"
         return caminho, descricao
 
-    # ------------------------------------------------------------------ #
-    #  CAMINHO HAMILTONIANO (Backtracking)                                 #
-    # ------------------------------------------------------------------ #
     def caminho_hamiltoniano(self):
-        """Encontra um caminho hamiltoniano usando backtracking."""
         n = len(self.vertices)
         vertices_list = sorted(self.vertices)
 

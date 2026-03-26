@@ -2,7 +2,12 @@
 # Componente 1: A-B-C  |  Componente 2: D-E  |  Componente 3: F
 
 DIRECIONADO NAO
-6 3
+8 7
 A B
 B C
-D E
+C D
+D A
+E F
+F G
+G E
+H
